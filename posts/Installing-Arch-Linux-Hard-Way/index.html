@@ -45,7 +45,7 @@
 <meta property="twitter:title" content="Installing Arch Linux Hard Way" />
 <meta name="twitter:site" content="@ghimireaacs" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-07-06T02:50:02+10:00","datePublished":"2025-07-06T00:11:31+10:00","description":"Installing Arch Linux Hard Way","headline":"Installing Arch Linux Hard Way","image":"https://ashishghimire.com/assets/img/headers/ArchInstall.webp","mainEntityOfPage":{"@type":"WebPage","@id":"https://ashishghimire.com/posts/Installing-Arch-Linux-Hard-Way/"},"url":"https://ashishghimire.com/posts/Installing-Arch-Linux-Hard-Way/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-07-06T02:58:41+10:00","datePublished":"2025-07-06T00:11:31+10:00","description":"Installing Arch Linux Hard Way","headline":"Installing Arch Linux Hard Way","image":"https://ashishghimire.com/assets/img/headers/ArchInstall.webp","mainEntityOfPage":{"@type":"WebPage","@id":"https://ashishghimire.com/posts/Installing-Arch-Linux-Hard-Way/"},"url":"https://ashishghimire.com/posts/Installing-Arch-Linux-Hard-Way/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -699,6 +699,28 @@
 
       
     
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
 
     
   
@@ -1098,7 +1120,7 @@
 
 <time
   
-  data-ts="1751734202"
+  data-ts="1751734721"
   data-df="ll"
   
     data-bs-toggle="tooltip" data-bs-placement="bottom"
@@ -1156,7 +1178,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="1094 words"
+  title="1096 words"
 >
   <em>6 min</em> read</span>
 
@@ -1622,52 +1644,70 @@ initrd /initramfs-linux.img
 <p><code class="language-plaintext highlighter-rouge">sudo pacman -S linux-headers</code></p>
 
 <hr />
-<details>
-<summary>‼️Expand And Follow ONLY IF YOU HAVE GPU </summary>
 
-#### NVIDIA
+<h2 id="follow-only-if-you-have-gpu"><span class="me-2">Follow ONLY IF YOU HAVE GPU</span><a href="#follow-only-if-you-have-gpu" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
 
-`sudo pacman -S nvidia-dkms libglvnd nvidia-utils opencl-nvidia lib32-libglvnd lib32-nvidia-utils lib32-opencl-nvidia nvidia-settings`
+<h3 id="nvidia"><span class="me-2">NVIDIA</span><a href="#nvidia" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-`sudo nano /etc/mkinitcpio.conf`
+<p><code class="language-plaintext highlighter-rouge">sudo pacman -S nvidia-dkms libglvnd nvidia-utils opencl-nvidia lib32-libglvnd lib32-nvidia-utils lib32-opencl-nvidia nvidia-settings</code></p>
 
-- Inside MODULE=() add these in exact order, it should look like this
+<p><code class="language-plaintext highlighter-rouge">sudo nano /etc/mkinitcpio.conf</code></p>
 
-	`MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)`
+<ul>
+  <li>
+    <p>Inside MODULE=() add these in exact order, it should look like this</p>
 
-- make sure they are loaded during boot time
+    <p><code class="language-plaintext highlighter-rouge">MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)</code></p>
+  </li>
+  <li>
+    <p>make sure they are loaded during boot time</p>
 
-	`sudo nano /boot/loader/entries/arch.conf`
+    <p><code class="language-plaintext highlighter-rouge">sudo nano /boot/loader/entries/arch.conf</code></p>
+  </li>
+  <li>
+    <p>right after options line, after rw, in same line</p>
 
-- right after options line, after rw, in same line
+    <p><code class="language-plaintext highlighter-rouge">nvidia-drm.modeset=1</code></p>
+  </li>
+  <li>
+    <p>Hook for pacman to update nvidia driver</p>
 
-	`nvidia-drm.modeset=1`
+    <p><code class="language-plaintext highlighter-rouge">sudo mkdir /etc/pacman.d/hooks</code></p>
 
-- Hook for pacman to update nvidia driver
+    <p><code class="language-plaintext highlighter-rouge">sudo nano /etc/pacman.d/hooks/nvidia.hook</code></p>
 
-	`sudo mkdir /etc/pacman.d/hooks`
+    <p>Add</p>
+    <div class="language-bash highlighter-rouge"><div class="code-header">
+        <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre></td><td class="rouge-code"><pre>  <span class="o">[</span>Trigger]
+  <span class="nv">Operation</span><span class="o">=</span>Install
+  <span class="nv">Operation</span><span class="o">=</span>Upgrade
+  <span class="nv">Operation</span><span class="o">=</span>Remove
+  <span class="nv">Type</span><span class="o">=</span>Package
+  <span class="nv">Target</span><span class="o">=</span>nvidia
 
-	`sudo nano /etc/pacman.d/hooks/nvidia.hook`
-	
-    Add
-	```bash
-	[Trigger]
-	Operation=Install
-	Operation=Upgrade
-	Operation=Remove
-	Type=Package
-	Target=nvidia
-
-	[Action]
-	Depends=mkinitcpio
-	When=PostTransaction
-	Exec=/usr/bin/mkinitcpio -P
-    ```
-</details>
+  <span class="o">[</span>Action]
+  <span class="nv">Depends</span><span class="o">=</span>mkinitcpio
+  <span class="nv">When</span><span class="o">=</span>PostTransaction
+  <span class="nv">Exec</span><span class="o">=</span>/usr/bin/mkinitcpio <span class="nt">-P</span>
+</pre></td></tr></tbody></table></code></div>    </div>
+  </li>
+</ul>
 
 <hr />
 
-<h3 id="else-continue"><span class="me-2">Else, Continue…</span><a href="#else-continue" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+<h2 id="else-continue"><span class="me-2">Else, Continue…</span><a href="#else-continue" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
 
 <p><code class="language-plaintext highlighter-rouge">exit</code></p>
 
@@ -1888,6 +1928,13 @@ initrd /initramfs-linux.img
         
         
         <li class="text-truncate lh-lg">
+          <a href="/posts/Install-Docker-And-Manage-Permission/">Installing Docker and Setting Permission</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
           <a href="/posts/Setting-Up-Active-Directory/">Setting Up Active Directory</a>
         </li>
       
@@ -1903,13 +1950,6 @@ initrd /initramfs-linux.img
         
         <li class="text-truncate lh-lg">
           <a href="/posts/Useful-Commands/">Useful Linux Commands for Hacking</a>
-        </li>
-      
-        
-        
-        
-        <li class="text-truncate lh-lg">
-          <a href="/posts/Install-Package-Manager-In-Windows-11/">Update All Apps with One Line Of Code in Windows</a>
         </li>
       
     </ul>
@@ -1988,135 +2028,6 @@ initrd /initramfs-linux.img
     
     
     
-      
-        
-        
-
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
@@ -2256,8 +2167,6 @@ initrd /initramfs-linux.img
     
     
     
-      
-    
   
     
     
@@ -2342,10 +2251,6 @@ initrd /initramfs-linux.img
     
     
     
-      
-        
-        
-
   
     
     
@@ -2502,6 +2407,196 @@ initrd /initramfs-linux.img
     
     
     
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
     
   
@@ -2595,6 +2690,16 @@ initrd /initramfs-linux.img
     
     
     
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
     
   
@@ -2660,6 +2765,16 @@ initrd /initramfs-linux.img
         
         
 
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
   
     
     
@@ -2958,6 +3073,18 @@ initrd /initramfs-linux.img
 
   
 
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
 
 
 
@@ -3132,11 +3259,11 @@ nikto -h target ip
 
   
     <a
-      href="/posts/Setting-Up-Active-Directory/"
+      href="/posts/Install-Docker-And-Manage-Permission/"
       class="btn btn-outline-primary"
       aria-label="Older"
     >
-      <p>Setting Up Active Directory</p>
+      <p>Installing Docker and Setting Permission</p>
     </a>
   
 
@@ -3330,135 +3457,6 @@ nikto -h target ip
     
     
     
-      
-        
-        
-
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
@@ -3598,8 +3596,6 @@ nikto -h target ip
     
     
     
-      
-    
   
     
     
@@ -3684,10 +3680,6 @@ nikto -h target ip
     
     
     
-      
-        
-        
-
   
     
     
@@ -3844,6 +3836,196 @@ nikto -h target ip
     
     
     
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
     
   
@@ -3937,6 +4119,16 @@ nikto -h target ip
     
     
     
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
     
   
@@ -4002,6 +4194,16 @@ nikto -h target ip
         
         
 
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
   
     
     

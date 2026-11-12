@@ -22,6 +22,10 @@ Commands and configurations reflect the software and setup described in each dat
 ## Homelab
 
 
+- [Fixing My Valorant Ping with FQ-CoDel in OPNsense](https://ashishghimire.com/posts/valorant-ping-opnsense-fq-codel/): How I fixed Valorant ping spikes during uploads with a 19 Mbit/s FQ-CoDel shaper in OPNsense, and checked latency while the connection was saturated. Category: Homelab > Networking. Published 2026-11-13. Tags: opnsense, networking, bufferbloat, qos, gaming, valorant.
+
+
+
 - [OPNsense Logging to Grafana via Loki: Three Gotchas That Will Catch You](https://ashishghimire.com/posts/opnsense-logging-loki-grafana/): Three silent failures in my OPNsense logging pipeline, from syslog-ng through Promtail to Loki and Grafana, and how I diagnosed them. Category: Homelab > Networking. Published 2026-04-21, updated 2026-10-20. Tags: opnsense, grafana, loki, promtail, syslog-ng, kubernetes, selfhosted, observability, filterlog.
 
 

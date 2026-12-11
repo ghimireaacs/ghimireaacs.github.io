@@ -10,7 +10,7 @@ offensive-security walkthroughs. Posts include the failures and dead ends, not j
 happy path.
 
 Author: [Ashish Ghimire](https://ashishghimire.com/about/).
-Contact: https://ashishghimire.com, https://github.com/ghimireaacs, https://www.youtube.com/@ashishghimire, https://tryhackme.com/p/ghostaacs, https://linktr.ee/aacsghimire
+Contact: https://ashishghimire.com, https://www.youtube.com/@ashishghimire, https://tryhackme.com/p/ghostaacs, https://linktr.ee/aacsghimire
 License: content is the author's own; cite with a link to the post URL.
 
 Commands and configurations reflect the software and setup described in each dated article.

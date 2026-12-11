@@ -42,7 +42,7 @@ author:
     name: Ashish Ghimire
     url: https://ashishghimire.com/about/
     type: Person
-logo: /assets/img/propic.webp
+logo: /assets/img/favicons/android-chrome-512x512.png
 
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
 url: 'https://ashishghimire.com'
@@ -107,7 +107,7 @@ analytics:
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: /assets/img/propic.webp # change to your avatar image path
+avatar: # no photo on the site
 
 # boolean type, the global switch for ToC in posts.
 toc: true

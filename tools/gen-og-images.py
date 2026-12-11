@@ -252,11 +252,13 @@ def build_card(header, category, title, minutes, published):
         byline += f"   ·   {published.strftime('%d %b %Y')}"
     draw.text((PAD, 492), byline, font=font("bold", 32), fill=MUTED)
 
+    url_x = PAD
     if AVATAR.is_file():
         with Image.open(AVATAR) as avatar:
             face = circular(avatar, 56)
         card.paste(face, (PAD, 528), face)
-        draw.text((PAD + 76, 538), "ashishghimire.com", font=font("bold", 30), fill=ACCENT)
+        url_x = PAD + 76
+    draw.text((url_x, 538), "ashishghimire.com", font=font("bold", 30), fill=ACCENT)
 
     return card
 

@@ -23,7 +23,7 @@
     "@id": {{ person_id | jsonify }},
     "name": {{ site.social.name | jsonify }},
     "url": {{ '/about/' | absolute_url | jsonify }},
-    "image": {{ site.avatar | absolute_url | jsonify }},
+    "image": {{ site.logo | absolute_url | jsonify }},
     "description": "IT graduate in Sydney, Australia writing first-hand homelab, self-hosting, networking and cybersecurity write-ups.",
     "knowsAbout": ["Home lab infrastructure", "Self-hosting", "Proxmox", "Docker", "Linux system administration", "Computer networking", "Cybersecurity", "Penetration testing"],
     "sameAs":

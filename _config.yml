@@ -50,8 +50,6 @@ plugins:
     - jekyll-seo-tag
     - jekyll-sitemap
 
-github:
-    username: ghimireaacs # change to your github username
 tryhackme:
     username: ghostaacs
 linktree:
@@ -67,7 +65,6 @@ social:
     links:
         # The first element serves as the copyright owner's link
         - https://ashishghimire.com
-        - https://github.com/ghimireaacs
         - https://www.youtube.com/@ashishghimire
         - https://tryhackme.com/p/ghostaacs
         - https://linktr.ee/aacsghimire

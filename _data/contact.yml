@@ -4,10 +4,6 @@
   icon: 'fa-solid fa-address-card'
   url:  'https://tryhackme.com/p/ghostaacs'
 -
-  type: github-custom
-  icon: 'fab fa-github'
-  url: 'https://github.com/ghimireaacs'
--
   type: linktree
   icon: 'fa-solid fa-link'
   url: 'https://linktr.ee/aacsghimire'
